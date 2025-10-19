@@ -1,0 +1,102 @@
+{% extends 'chatbot_app/base.html' %}
+
+{% block title %}Chat - AI ChatBot{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <div class="chat-header">
+        <div class="header-info">
+            <h2>💬 AI Chat</h2>
+            <span class="message-count">{{ total_messages }} messages</span>
+        </div>
+        <div class="header-actions">
+            <button id="clearChat" class="header-btn danger" title="Clear conversation">
+                🗑️ Clear Chat
+            </button>
+            <button id="exportChat" class="header-btn secondary" title="Export conversation">
+                📥 Export
+            </button>
+        </div>
+    </div>
+    
+    <div class="chat-messages" id="chatMessages">
+        {% for message in messages %}
+            <div class="message {% if message.user_message %}user-message{% else %}ai-message{% endif %}" data-message-id="{{ message.id }}">
+                <div class="message-avatar">
+                    {% if message.user_message %}👤{% else %}🤖{% endif %}
+                </div>
+                <div class="message-content">
+                    <div class="message-text">
+                        {% if message.user_message %}
+                            {{ message.user_message|linebreaksbr }}
+                        {% else %}
+                            {{ message.ai_response|linebreaksbr }}
+                        {% endif %}
+                    </div>
+                    <div class="message-footer">
+                        <span class="message-time">{{ message.created_at|time:"H:i" }}</span>
+                        {% if not message.user_message %}
+                        <span class="message-ai-label">AI Assistant</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="welcome-message">
+                <div class="welcome-content">
+                    <div class="welcome-icon">🎉</div>
+                    <h3>Welcome to AI Chat!</h3>
+                    <p>I'm your AI assistant powered by OpenAI's GPT-3.5 Turbo. I can help you with:</p>
+                    <ul>
+                        <li>Answering questions and providing information</li>
+                        <li>Creative writing and brainstorming</li>
+                        <li>Problem-solving and analysis</li>
+                        <li>Coding assistance and explanations</li>
+                        <li>And much more!</li>
+                    </ul>
+                    <p>What would you like to talk about?</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <div class="chat-input-container">
+        <div class="input-group">
+            <textarea 
+                id="messageInput" 
+                placeholder="Type your message here... (Press Enter to send, Shift+Enter for new line)" 
+                maxlength="2000"
+                rows="1"
+            ></textarea>
+            <button id="sendButton" class="send-btn" disabled>
+                <span class="send-text">Send</span>
+                <span class="send-icon">🚀</span>
+            </button>
+        </div>
+        <div class="chat-info">
+            <span>💡 Powered by OpenAI GPT-3.5 Turbo</span>
+            <span>🔒 Your conversations are session-based and private</span>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Indicator -->
+<div id="loadingIndicator" class="loading-indicator" style="display: none;">
+    <div class="loading-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+    <span>AI is thinking...</span>
+</div>
+
+<script>
+    // Make these variables available globally
+    window.sessionId = {{ session_id }};
+    window.sessionKey = "{{ session_key }}";
+    window.csrfToken = "{{ csrf_token }}";
+</script>
+
+{% load static %}
+<script src="{% static 'chatbot_app/script.js' %}"></script>
+{% endblock %}

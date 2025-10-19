@@ -1,0 +1,74 @@
+{% extends 'chatbot_app/base.html' %}
+
+{% block title %}Home - AI ChatBot{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to AI ChatBot</h1>
+            <p class="hero-subtitle">Experience the power of OpenAI's GPT-3.5 Turbo with intelligent, context-aware conversations</p>
+            <div class="hero-actions">
+                <a href="{% url 'chat' %}" class="cta-button primary">
+                    🚀 Start Chatting
+                </a>
+                <a href="#features" class="cta-button secondary">
+                    📚 Learn More
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="chat-preview">
+                <div class="message-preview user">Hello, how can you help me?</div>
+                <div class="message-preview ai">I'm here to assist you with information, creative tasks, problem-solving, and much more! What would you like to know?</div>
+            </div>
+        </div>
+    </div>
+
+    <section id="features" class="features-section">
+        <h2 class="section-title">Powerful Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Advanced AI</h3>
+                <p>Powered by OpenAI's GPT-3.5 Turbo model for intelligent and contextual responses</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Conversation Memory</h3>
+                <p>Remembers context within your session for coherent and meaningful dialogues</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Real-time Responses</h3>
+                <p>Fast and responsive AI interactions with minimal latency</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Session-based</h3>
+                <p>Your conversations are maintained during your browsing session</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Modern Interface</h3>
+                <p>Clean, responsive design that works perfectly on all devices</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Message History</h3>
+                <p>View and manage your conversation history within each session</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Experience AI Chat?</h2>
+            <p>Start a conversation with our advanced AI assistant today</p>
+            <a href="{% url 'chat' %}" class="cta-button primary large">
+                🤖 Start Chatting Now
+            </a>
+        </div>
+    </section>
+</div>
+{% endblock %}
